@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ASLL.LiveLink</AssemblyName>
+    <RootNamespace>AsLiveLink.Gh</RootNamespace>
+    <TargetExt>.gha</TargetExt>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RhinoDir Condition="'$(RhinoDir)'==''">C:\Program Files\Rhino 8</RhinoDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Grasshopper"><HintPath>$(RhinoDir)\Plug-ins\Grasshopper\Grasshopper.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="GH_IO"><HintPath>$(RhinoDir)\Plug-ins\Grasshopper\GH_IO.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RhinoCommon"><HintPath>$(RhinoDir)\System\RhinoCommon.dll</HintPath><Private>false</Private></Reference>
+    <ProjectReference Include="..\AsLiveLink.Contracts\AsLiveLink.Contracts.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+packages/
+# Autodesk / Rhino binaries and project data must never be committed
+*.dwg
+*.dwt
+*.bak
+*.3dm
+**/ASMgd*.dll
+**/AcMgd.dll
+**/AcDbMgd.dll
+**/AcCoreMgd.dll
+*.log
+__pycache__/
+*.pyc
+# launcher bundle: DLL copied in at packaging / install time
+installer/AsLiveLink.Launcher.bundle/Contents/Windows/*.dll

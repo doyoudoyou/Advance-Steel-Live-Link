@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" Name="Advance Steel Live Link Launcher" AppVersion="1.8.8"
+  ProductCode="{6D1E2F7A-3C84-4B9E-A512-7F0B8C3D9E14}" UpgradeCode="{B4C7E2A9-58D1-4F36-9A0E-2C6F1D8B7E53}">
+  <CompanyDetails Name="doyoudoyou" />
+  <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.0" />
+  <Components>
+    <ComponentEntry AppName="AsLiveLinkLauncher" Version="1.8.8" ModuleName="./Contents/Windows/AsLiveLink.Launcher.dll"
+      AppDescription="HH Tools button: load AsLiveLink.Server.dll and start the Grasshopper Live Link pipe." LoadOnAutoCADStartup="True">
+      <Commands GroupName="ASLL_LAUNCHER">
+        <Command Global="ASLL_CONNECT" Local="ASLL_CONNECT" />
+        <Command Global="ASLL_CONNECT_PATH" Local="ASLL_CONNECT_PATH" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>

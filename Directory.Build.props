@@ -1,0 +1,15 @@
+<Project>
+  <!-- One version for Server, GH plugin and Contracts (V0.1.0-CHECKLIST item 1). Bump here only. -->
+  <PropertyGroup>
+    <Version>1.8.8</Version>
+    <AssemblyVersion>1.8.8.0</AssemblyVersion>
+    <FileVersion>1.8.8.0</FileVersion>
+    <Product>Advance Steel Live Link</Product>
+    <Company>doyoudoyou</Company>
+    <Copyright>Copyright (c) 2026 doyoudoyou. MIT License.</Copyright>
+    <!-- no local build paths in the binaries -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

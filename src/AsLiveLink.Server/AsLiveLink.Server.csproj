@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>false</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AsLiveLink.Server</AssemblyName>
+    <RootNamespace>AsLiveLink.Server</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- Autodesk assemblies are referenced from the install dir and never copied/committed. -->
+    <!-- debug.* probe RPCs (DebugProbe.cs) are compiled only in Debug; Release packages never contain them. -->
+    <DefineConstants Condition="'$(Configuration)'=='Debug'">$(DefineConstants);ASLL_PROBES</DefineConstants>
+    <AcadDir Condition="'$(AcadDir)'==''">C:\Program Files\Autodesk\AutoCAD 2027</AcadDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="accoremgd"><HintPath>$(AcadDir)\accoremgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="acdbmgd"><HintPath>$(AcadDir)\acdbmgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="acmgd"><HintPath>$(AcadDir)\acmgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASModelerMgd"><HintPath>$(AcadDir)\ADVS\ASModelerMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASObjectsMgd"><HintPath>$(AcadDir)\ADVS\ASObjectsMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASMgd"><HintPath>$(AcadDir)\ADVS\ASMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASGeometryMgd"><HintPath>$(AcadDir)\ADVS\ASGeometryMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASProfilesMgd"><HintPath>$(AcadDir)\ADVS\ASProfilesMgd.dll</HintPath><Private>false</Private></Reference>
+    <!-- shipped with AS (ADVS\System.Data.SqlClient.dll); used read-only for Section.List -->
+    <Reference Include="System.Data.SqlClient"><HintPath>$(AcadDir)\ADVS\System.Data.SqlClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ASCADLinkMgd"><HintPath>$(AcadDir)\ADVS\ASCADLinkMgd.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup><ProjectReference Include="..\AsLiveLink.Contracts\AsLiveLink.Contracts.csproj" /></ItemGroup>
+</Project>
